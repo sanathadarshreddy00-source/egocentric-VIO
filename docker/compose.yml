@@ -1,0 +1,21 @@
+services:
+  openvins:
+    build:
+      context: ..
+      dockerfile: docker/openvins.Dockerfile
+      args:
+        BUILD_JOBS: ${BUILD_JOBS:-1}
+    image: egovio/openvins:humble
+    container_name: egovio-openvins
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - ../configs:/workspace/configs:ro
+      - ../scripts:/workspace/scripts:ro
+      - ../results:/workspace/results
+      - ${DATASETS_DIR:-/tmp/egovio_datasets_placeholder}:/datasets:ro
+    working_dir: /workspace
+
