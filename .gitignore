@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# C++ / ROS 2 / Docker build outputs
+colcon_ws/build/
+colcon_ws/install/
+colcon_ws/log/
+*.o
+*.so
+
+# Datasets & ROS bags (never commit)
+datasets/
+data/
+*.bag
+*.db3
+*.mcap
+*.vrs
+*.tar
+*.tar.gz
+*.zip
+
+# Large 3D geometry & raw depth outputs (commit screenshots/summaries only)
+*.ply
+*.pcd
+*.obj
+*.stl
+*.npy
+*.npz
+results/depth/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
