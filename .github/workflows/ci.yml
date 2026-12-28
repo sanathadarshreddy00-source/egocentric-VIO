@@ -50,3 +50,14 @@ jobs:
           else
             echo "No shell scripts found."
           fi
+
+      - name: Enforce Conventional Commits on HEAD
+        run: |
+          msg=$(git log -1 --pretty=%s)
+          echo "Checking commit subject: $msg"
+          regex='^(feat|fix|docs|test|refactor|build|ci|perf|chore|style)(\([a-z0-9_-]+\))?!?: .+'
+          if [[ ! "$msg" =~ $regex ]]; then
+            echo "ERROR: Commit subject does not follow Conventional Commits."
+            echo "Expected: type(optional-scope): short summary"
+            exit 1
+          fi

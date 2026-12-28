@@ -55,3 +55,10 @@ Never mix frames silently. Always name transforms explicitly as `T_target_source
 - Never commit raw datasets, ROS bags (`.bag`, `.db3`, `.mcap`), or large raw meshes/point clouds (`.ply`, `.pcd`, `.obj`).
 - Keep `src/egovio/` clean and testable without requiring ROS 2 or real datasets on disk (use synthetic fixtures in `tests/`).
 - Run `pytest` after modifying Python modules and record any new architectural choices in `DECISIONS.md`.
+
+## Commit Convention (Conventional Commits)
+All commits must follow `type(optional-scope): short imperative summary`:
+- Allowed types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `perf`, `chore`, `style`.
+- Scopes match repo areas when helpful (e.g., `docker`, `io`, `eval`, `stereo`, `tsdf`, `openvins`, `orbslam3`, `ci`).
+- Keep the subject line under 72 characters, lowercase after the colon, no trailing period.
+- Enforced on new commits/PRs in `.github/workflows/ci.yml`.
