@@ -39,3 +39,9 @@ Short log of settled design decisions for this project and *why* they were made.
 - **Status:** Accepted
 - **Decision:** The agent implements and unit-tests all Python pipeline modules (`src/egovio/`: I/O, $SE(3)$/$Sim(3)$ alignment & ATE/RPE, Kannala-Brandt stereo rectification/depth, Open3D `ScalableTSDFVolume` fusion) and verifies them on synthetic fixtures before running on real datasets.
 - **Reason:** Ensures every module is clean, reproducible, and verified for coordinate-frame and numerical correctness before multi-GB datasets are downloaded.
+
+## ADR-007: Use Open3D `t.geometry.VoxelBlockGrid` Instead of Legacy `ScalableTSDFVolume`
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Implement `TSDFFuser` on Open3D's modern sparse-hashed `o3d.t.geometry.VoxelBlockGrid` (CPU default, optional `CUDA:0`) rather than legacy `o3d.pipelines.integration.ScalableTSDFVolume`.
+- **Reason:** In Open3D `0.20.0` on Python 3.12 / Ubuntu 26.04, legacy `ScalableTSDFVolume` silently produced 0 vertices on verified valid RGB-D frames, whereas `VoxelBlockGrid` reconstructs exact metric geometry, exposes `weight_threshold`, and supports GPU acceleration on the local RTX 3060.
